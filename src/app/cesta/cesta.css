@@ -1,0 +1,140 @@
+.page-header h2 {
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 800;
+  color: #e63946;
+  margin-bottom: 25px;
+}
+
+.cart-box {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 15px;
+  color: #fff;
+}
+
+/* --- Cards da cesta --- */
+.cart-card {
+  background: #141414;
+  border-radius: 12px;
+  padding: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,.4);
+  gap: 15px;
+}
+
+/* esquerda */
+.card-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.car-img {
+  width: 100px;
+  height: 70px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+/* texto */
+.car-info h4 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.car-info .price {
+  color: #e63946;
+  font-weight: bold;
+  margin: 4px 0 0;
+}
+
+/* centro */
+.quantity-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.qtd-btn {
+  background: #222;
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  border: 1px solid #444;
+}
+
+.qtd-btn:hover {
+  background: #e63946;
+}
+
+/* direita */
+.delete-btn {
+  background: transparent;
+  border: none;
+  color: #e63946;
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+
+.delete-btn:hover {
+  color: #ff6b81;
+}
+
+/* resumo */
+.cart-summary {
+  background: #1b1b1b;
+  padding: 20px;
+  border-radius: 12px;
+  margin-top: 20px;
+  box-shadow: 0 4px 14px rgba(0,0,0,.4);
+}
+
+.summary-line {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.3rem;
+  margin-bottom: 20px;
+}
+
+.summary-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.confirmar {
+  background: #2ed573 !important;
+}
+
+/* estado vazio */
+.empty-state {
+  text-align: center;
+  padding: 40px;
+}
+
+.empty-icon {
+  font-size: 4rem;
+  color: #e63946;
+  margin-bottom: 15px;
+}
+
+/* responsivo */
+@media (max-width: 600px) {
+  .cart-card {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .card-left {
+    flex-direction: column;
+  }
+
+  .summary-actions {
+    flex-direction: column;
+  }
+}

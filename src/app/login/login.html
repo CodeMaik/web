@@ -1,0 +1,42 @@
+<div class="auth-wrapper">
+  <div class="auth-card">
+    
+    <div class="auth-header">
+      <h3>LOGIN</h3>
+    </div>
+
+    <div class="auth-body">
+      
+      @if (mensagem) {
+        <p class="error-msg">{{ mensagem }}</p>
+      }
+
+      <div class="row">
+        <div class="col-full">
+          <label>E-MAIL</label>
+          <input type="email" [(ngModel)]="loginObj.email" (keyup.enter)="logar()">
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-full">
+          <label>SENHA</label>
+          <input type="password" [(ngModel)]="loginObj.senha" (keyup.enter)="logar()">
+        </div>
+      </div>
+
+      <div class="forgot-pass">
+        <a routerLink="/recuperar-senha">Esqueci minha senha</a>
+      </div>
+
+      <div class="actions">
+        <button class="btn-retro" (click)="logar()">ENTRAR</button>
+      </div>
+      
+      <p class="switch-auth">
+        Ainda não tem conta? <a routerLink="/cadastro">CRIE UMA AGORA</a>
+      </p>
+
+    </div>
+  </div>
+</div>

@@ -1,0 +1,30 @@
+/* Mensagem de erro em vermelho vibrante */
+.error-msg {
+  color: var(--primary-pink);
+  background-color: rgba(255, 71, 87, 0.1);
+  padding: 10px;
+  border-left: 3px solid var(--primary-pink);
+  font-weight: bold;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+/* Link "Esqueci minha senha" */
+.forgot-pass {
+  text-align: right;
+  margin-top: -10px; /* Puxa um pouco pra cima */
+  margin-bottom: 20px;
+}
+
+.forgot-pass a {
+  color: var(--primary-pink);
+  font-size: 0.8rem;
+  text-decoration: none;
+  opacity: 0.8;
+  transition: opacity 0.3s;
+}
+
+.forgot-pass a:hover {
+  opacity: 1;
+  text-decoration: underline;
+}

@@ -1,0 +1,174 @@
+.auth-wrapper {
+  display: flex;
+  justify-content: center;
+  padding: 40px 15px;
+}
+
+/* CARD PRINCIPAL */
+.contact-card {
+  width: 100%;
+  max-width: 850px;
+  background: #1a1a1a;
+  padding: 30px;
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+  border: 1px solid #e3e3e3;
+}
+
+/* ================================
+   CABEÇALHO
+================================ */
+.auth-header h3 {
+  text-align: center;
+  font-size: 26px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 25px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* ================================
+   BODY DO FORMULÁRIO
+================================ */
+.auth-body {
+  width: 100%;
+}
+
+.status-msg {
+  text-align: center;
+  color: #b30000;
+  margin-bottom: 20px;
+}
+
+/* LINHAS E GRUPOS */
+.row {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 18px;
+}
+
+.row.duo {
+  flex-direction: row;
+  gap: 20px;
+}
+
+.row.duo > div {
+  flex: 1;
+}
+
+/* INPUTS / TEXTAREAS / SELECT */
+label {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  display: block;
+  letter-spacing: 0.5px;
+
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid #d1d1d1;
+  font-size: 15px;
+  transition: all 0.2s ease;
+  background-color: #fafafa;
+  color: black;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: #0066cc;
+  background-color: #fff;
+  outline: none;
+  box-shadow: 0 0 7px rgba(0,102,204,0.2);
+}
+
+/* ================================
+   RADIO BUTTON CUSTOMIZADO
+================================ */
+.radio-group {
+  display: flex;
+  gap: 25px;
+  margin-top: 8px;
+}
+
+.radio-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.radio-label input {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+/* ================================
+   CHECKBOX
+================================ */
+.checkbox-row {
+  margin-top: 10px;
+}
+
+.check-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.check-label input {
+  width: 18px;
+  height: 18px;
+}
+
+/* ================================
+   AÇÕES
+================================ */
+.actions {
+  text-align: center;
+  margin-top: 25px;
+}
+
+.btn-retro {
+  padding: 12px 25px;
+  background: #0066cc;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.btn-retro:hover {
+  background: #004c99;
+  transform: translateY(-2px);
+}
+
+/* ================================
+   RESPONSIVIDADE
+================================ */
+@media (max-width: 768px) {
+  .row.duo {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .contact-card {
+    padding: 20px;
+  }
+
+  .auth-header h3 {
+    font-size: 22px;
+  }
+}

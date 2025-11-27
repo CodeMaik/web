@@ -1,0 +1,28 @@
+<div class="auth-wrapper">
+  <div class="auth-card recover-card">
+    
+    <div class="auth-header">
+      <h3>RECUPERAR SENHA</h3>
+    </div>
+
+    <div class="auth-body">
+      
+      <label class="instruction-label">INFORME O SEU EMAIL</label>
+
+      <div class="input-group">
+        <input type="email" [(ngModel)]="email" placeholder="exemplo@email.com">
+        
+        <button class="btn-retro" (click)="enviar()">ENVIAR</button>
+      </div>
+
+      @if (mensagem) {
+        <p class="status-msg" [class.success]="sucesso">{{ mensagem }}</p>
+      }
+
+      <div class="back-link">
+        <a routerLink="/login">← Voltar para Login</a>
+      </div>
+
+    </div>
+  </div>
+</div>

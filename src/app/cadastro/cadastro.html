@@ -1,0 +1,115 @@
+<div class="auth-wrapper">
+  <div class="auth-card">
+    <div class="auth-header">
+      <h3>Cadastro</h3>
+    </div>
+
+    <div class="auth-body">
+      <p style="color: var(--primary-pink); text-align: center;">
+        <b>{{mensagem}}</b>
+      </p>
+
+      <div class="row">
+        <div class="col-full">
+          <label>Nome Completo</label>
+          <input type="text" [(ngModel)]="obj.nome" name="nome">
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-full">
+          <label>Email</label>
+          <input type="email" [(ngModel)]="obj.email" name="email">
+        </div>
+      </div>
+
+      <div class="row duo">
+        <div>
+          <label>Senha</label>
+          <input type="password" [(ngModel)]="obj.senha" name="senha">
+        </div>
+        <div>
+          <label>Confirmar Senha</label>
+          <input type="password" [(ngModel)]="confirmarSenha" name="confirmarSenha">
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-full">
+          <label>CPF / Documento</label>
+          <input type="text" [(ngModel)]="obj.documento" name="documento" placeholder="000.000.000-00">
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-full">
+          <label>Telefone</label>
+          <input type="text" [(ngModel)]="obj.telefone" name="telefone" placeholder="(00) 00000-0000">
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn-retro" (click)="gravar()">CADASTRAR</button>
+      </div>
+      
+      <p class="switch-auth">
+        Já tem conta? <a routerLink="/login">FAÇA LOGIN</a>
+      </p>
+    </div>
+  </div>
+</div>
+
+<style>
+  .auth-wrapper {
+    display: flex;
+    justify-content: center;
+    padding: 40px 0;
+  }
+
+  .auth-card {
+    background-color: var(--bg-card);
+    width: 100%;
+    max-width: 500px;
+    border: 1px solid var(--border-blue);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5); /* Sombra forte */
+  }
+
+  .auth-header {
+    background-color: var(--primary-pink);
+    padding: 15px;
+    text-align: center;
+  }
+  
+  .auth-header h3 {
+    margin: 0;
+    color: white;
+    font-size: 1.2rem;
+  }
+
+  .auth-body {
+    padding: 30px;
+  }
+
+  .row { margin-bottom: 15px; }
+  
+  .duo {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+  }
+
+  .actions { margin-top: 30px; }
+  
+  .switch-auth {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 0.8rem;
+    color: var(--text-gray);
+  }
+  
+  .switch-auth a {
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+  }
+</style>

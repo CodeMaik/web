@@ -1,0 +1,64 @@
+/* Reutiliza o estilo do card, mas limita a largura */
+.recover-card {
+  background-color: var(--bg-card);
+  width: 100%;
+  max-width: 450px;
+  border: 1px solid var(--border-blue);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  margin-top: 50px;
+}
+
+.instruction-label {
+  display: block;
+  text-align: center;
+  font-size: 1.1rem;
+  margin-bottom: 20px;
+  color: white;
+}
+
+/* Input e botão um embaixo do outro (ou ao lado se preferir) */
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+input {
+  text-align: center; /* Texto centralizado como no desenho */
+}
+
+.btn-retro {
+  width: 100%;
+}
+
+/* Mensagens de Status */
+.status-msg {
+  margin-top: 20px;
+  text-align: center;
+  padding: 10px;
+  background-color: rgba(255, 71, 87, 0.1); /* Fundo vermelho claro */
+  color: var(--primary-pink);
+  border: 1px solid var(--primary-pink);
+}
+
+.status-msg.success {
+  background-color: rgba(46, 213, 115, 0.1); /* Fundo verde claro */
+  color: #2ed573;
+  border-color: #2ed573;
+}
+
+.back-link {
+  margin-top: 25px;
+  text-align: center;
+}
+
+.back-link a {
+  color: #ccc;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.back-link a:hover {
+  color: white;
+  text-decoration: underline;
+}

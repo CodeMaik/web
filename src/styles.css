@@ -1,1 +1,354 @@
-/* You can add global styles to this file, and also import other style files */
+/* =========================================
+   1. VARIÁVEIS E RESET GLOBAL
+   ========================================= */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;900&display=swap');
+
+:root {
+  --bg-white: white;        /* Fundo principal da página */
+  --bg-card: #1a1a1a;        /* Fundo dos cards (mais escuro) */
+  --bg-header: #121420;      
+  --nav-bg: #162035;         /* Azul da barra de navegação */
+  
+  --primary-pink: #ff4757;   /* Rosa vibrante (Marca) */
+  --primary-hover: #ff6b81;
+  
+  --border-blue: #1e2a45;    /* Bordas sutis */
+  --border-card: #161b2e;    /* Borda grossa dos cards */
+  --input-bg: #161b2e;       /* Fundo dos inputs */
+  
+  --text-white: #ffffff;
+  --text-gray: #a4b0be;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-white);
+  color: var(--text-white);
+  font-family: 'Roboto', sans-serif;
+  margin: 0;
+  padding-bottom: 50px; /* Espaço no final da página */
+}
+
+/* =========================================
+   2. COMPONENTES GLOBAIS (Botões, Inputs)
+   ========================================= */
+
+/* Títulos Gerais */
+h1, h2, h3 {
+  text-transform: uppercase;
+  font-weight: 900;
+  letter-spacing: 1px;
+  margin-bottom: 1rem;
+}
+
+/* Botão Rosa Padrão */
+.btn-fate {
+  background-color: var(--primary-pink);
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s;
+  width: 100%;
+  font-size: 0.9rem;
+  letter-spacing: 0.5px;
+  display: block;
+  text-align: center;
+  text-decoration: none;
+}
+
+.btn-fate:hover {
+  background-color: var(--primary-hover);
+  transform: translateY(-2px);
+}
+
+/* Botão Outline (Transparente com borda rosa) */
+.btn-outline {
+  background: transparent;
+  border: 2px solid var(--primary-pink);
+  color: white;
+  padding: 10px 20px;
+  font-weight: bold;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: 0.3s;
+  width: 100%;
+}
+
+.btn-outline:hover {
+  background: rgba(255, 71, 87, 0.1);
+}
+
+/* Inputs e Formulários */
+label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: var(--text-white);
+  margin-bottom: 5px;
+  margin-top: 15px;
+}
+
+input, select, textarea {
+  background-color: var(--input-bg);
+  border: 1px solid #2f3542;
+  color: white;
+  padding: 12px;
+  width: 100%;
+  font-family: 'Roboto', sans-serif;
+  outline: none;
+  transition: border 0.3s;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: var(--primary-pink);
+}
+
+/* Container Central */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Badge de Títulos (Ex: CESTA, VITRINE) */
+.page-header h2, .section-title-box h2 {
+  background-color: var(--primary-pink);
+  color: white;
+  display: inline-block;
+  padding: 10px 25px;
+  font-size: 1.5rem;
+  margin-bottom: 30px;
+  box-shadow: 5px 5px 0px #0d101c; /* Sombra dura estilo retro */
+}
+
+/* =========================================
+   3. LAYOUT PRINCIPAL (Header e Menu)
+   ========================================= */
+.top-header { padding: 20px 0; }
+.header-content { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+
+.logo-box {
+  background-color: var(--primary-pink);
+  color: white;
+  font-weight: 900;
+  font-size: 1.5rem;
+  padding: 10px 20px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.search-bar { display: flex; flex-grow: 1; max-width: 500px; }
+.search-bar input { border-right: none; }
+.search-btn {
+  background-color: var(--primary-pink);
+  border: none;
+  color: white;
+  width: 50px;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.user-actions { display: flex; gap: 10px; }
+.icon-btn {
+  background: transparent;
+  border: 1px solid var(--primary-pink);
+  color: white;
+  width: 40px; height: 40px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  position: relative;
+}
+.icon-btn:hover { background: var(--primary-pink); }
+
+.badge {
+  position: absolute; top: -5px; right: -5px;
+  background: white; color: var(--primary-pink);
+  font-size: 10px; font-weight: bold;
+  border-radius: 50%; width: 16px; height: 16px;
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* Navegação Azul */
+.main-nav {
+  background-color: var(--nav-bg);
+  border-top: 1px solid #2c3e50;
+  border-bottom: 1px solid #2c3e50;
+  margin-bottom: 40px;
+}
+.main-nav ul {
+  list-style: none; padding: 0; margin: 0;
+  display: flex; gap: 60px;
+  justify-content: center;
+}
+.main-nav a {
+  display: block; padding: 15px 0;
+  color: white; text-decoration: none;
+  font-weight: bold; font-size: 1.1rem;
+}
+.main-nav a:hover { color: var(--primary-pink); }
+.page-content { padding-top: 20px; }
+
+/* =========================================
+   4. VITRINE (Grid de Produtos)
+   ========================================= */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 30px;
+}
+
+.product-card {
+  background-color: var(--bg-card);
+  border: 5px solid var(--border-card);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.2s;
+}
+
+.product-card:hover { border-color: var(--primary-pink); }
+
+.card-image {
+  height: 200px;
+  overflow: hidden;
+  background: #000;
+}
+.card-image img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.3s;
+}
+.product-card:hover .card-image img { transform: scale(1.1); }
+
+.card-body {
+  padding: 20px;
+  display: flex; flex-direction: column; flex-grow: 1;
+}
+
+.product-name {
+  font-size: 1rem; margin-top: 0; color: white;
+  min-height: 40px;
+}
+
+.product-price {
+  font-size: 1.5rem; color: var(--primary-pink);
+  font-weight: 900; margin: 10px 0 20px 0;
+}
+
+/* =========================================
+   5. CADASTRO / AUTH (Caixa Centralizada)
+   ========================================= */
+.auth-wrapper {
+  display: flex; justify-content: center; padding: 40px 0;
+}
+
+.auth-card {
+  background-color: var(--bg-card);
+  width: 100%; max-width: 500px;
+  border: 1px solid var(--border-blue);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.auth-header {
+  background-color: var(--primary-pink);
+  padding: 15px; text-align: center;
+}
+.auth-header h3 { margin: 0; color: white; font-size: 1.2rem; }
+
+.auth-body { padding: 30px; }
+.row { margin-bottom: 15px; }
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+.actions { margin-top: 30px; }
+
+.switch-auth {
+  text-align: center; margin-top: 20px;
+  font-size: 0.8rem; color: var(--text-gray);
+}
+.switch-auth a { color: white; font-weight: bold; text-decoration: none; }
+
+/* =========================================
+   6. CESTA DE COMPRAS
+   ========================================= */
+.cart-box {
+  background-color: var(--bg-card);
+  border: 5px solid var(--border-card);
+  padding: 30px;
+  min-height: 300px;
+  position: relative;
+  margin-bottom: 50px;
+}
+
+.cart-table-header {
+  display: flex; justify-content: space-between;
+  color: white; font-weight: 900;
+  text-transform: uppercase; padding-bottom: 15px;
+  border-bottom: 1px solid var(--border-blue);
+  margin-bottom: 20px; font-size: 0.9rem;
+}
+
+.col-item { width: 50%; text-align: left; }
+.col-qtd { width: 25%; text-align: center; }
+.col-valor { width: 25%; text-align: right; }
+
+/* Linha da Cesta */
+.cart-row {
+  display: flex; align-items: center; justify-content: space-between;
+  border: 1px solid var(--primary-pink);
+  padding: 15px; margin-bottom: 15px;
+  background-color: rgba(255, 71, 87, 0.05);
+}
+
+.item-info { display: flex; align-items: center; width: 50%; gap: 15px; }
+.item-img { width: 60px; height: 60px; background: #000; overflow: hidden; border: 1px solid #333; }
+.item-img img { width: 100%; height: 100%; object-fit: cover; }
+.item-name { color: white; font-weight: bold; font-size: 0.95rem; }
+
+.item-qtd { width: 25%; display: flex; justify-content: center; align-items: center; gap: 10px; }
+.qtd-btn {
+  background: transparent; border: 1px solid var(--primary-pink);
+  color: white; width: 25px; height: 25px;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+}
+.qtd-btn:hover { background: var(--primary-pink); }
+.qtd-text { color: white; font-weight: bold; }
+
+.item-price { width: 25%; text-align: right; color: var(--primary-pink); font-weight: bold; font-size: 1rem; }
+
+/* Footer da Cesta */
+.cart-footer {
+  margin-top: 30px; text-align: right;
+  border-top: 1px solid var(--border-blue); padding-top: 20px;
+}
+.total-line {
+  color: white; font-size: 1.5rem; font-weight: 900;
+  margin-bottom: 20px; text-transform: uppercase;
+}
+.total-line span { color: var(--primary-pink); }
+
+.cart-actions { display: flex; justify-content: flex-end; gap: 15px; }
+.cart-actions button { width: auto; min-width: 150px; }
+.login-hint { margin-top: 10px; font-size: 0.8rem; color: #ccc; }
+
+/* Cesta Vazia */
+.empty-state { text-align: center; padding: 50px 20px; }
+.empty-state h3 { color: white; margin: 20px 0; font-size: 1.5rem; }
+.empty-state button { max-width: 300px; margin: 0 auto; }
+
+/* Ajustes Responsivos (Celular) */
+@media (max-width: 768px) {
+  .header-content { flex-direction: column; }
+  .main-nav ul { flex-wrap: wrap; justify-content: center; gap: 15px; }
+  .search-bar { width: 100%; }
+  
+  /* Cesta Responsiva */
+  .cart-table-header { display: none; } /* Esconde cabeçalho no mobile */
+  .cart-row { flex-direction: column; gap: 15px; text-align: center; }
+  .item-info, .item-qtd, .item-price { width: 100%; justify-content: center; flex-direction: column; }
+  .item-price { font-size: 1.3rem; }
+}

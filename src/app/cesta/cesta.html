@@ -1,0 +1,87 @@
+<div class="page-header">
+  <h2>CESTA</h2>
+</div>
+
+<div class="cart-box">
+
+  <div *ngIf="cesta.length > 0; else cestaVazia">
+
+    <div class="cart-items-list">
+
+      <div class="cart-card" *ngFor="let item of cesta">
+
+        <div class="card-left">
+          <img 
+            class="car-img"
+            [src]="'/assets/' + item.imagem"
+            alt="{{ item.nome }}"
+          >
+
+          <div class="car-info">
+            <h4>{{ item.nome }}</h4>
+            <p class="price">R$ {{ item.valor | number: '1.2-2' }}</p>
+          </div>
+        </div>
+
+        <div class="card-center">
+          <div class="quantity-box">
+            <button class="qtd-btn" (click)="removeDaCesta(item)">-</button>
+            <span>1x</span>
+            <button class="qtd-btn">+</button>
+          </div>
+        </div>
+
+        <div class="card-right">
+          <button class="delete-btn" (click)="removeDaCesta(item)">
+            <i class="bi bi-trash"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="cart-summary">
+      <div class="summary-line">
+        <span>Total:</span>
+        <strong>R$ {{ getTotal() | number: '1.2-2' }}</strong>
+      </div>
+
+      <div class="summary-actions">
+
+        <button class="btn-outline" (click)="limparCesta()">
+          <i class="bi bi-x-circle"></i> Limpar cesta
+        </button>
+
+        @if (authService.estaLogado()) {
+          <button class="btn-retro confirmar" (click)="finalizarCompra()">
+            <i class="bi bi-check-circle"></i> Finalizar pedido
+          </button>
+        } @else {
+          <button class="btn-retro" routerLink="/login">
+            <i class="bi bi-box-arrow-in-right"></i> Fazer login
+          </button>
+        }
+
+      </div>
+
+      @if (!authService.estaLogado()) {
+        <p class="login-hint">Faça login para concluir sua compra.</p>
+      }
+    </div>
+
+  </div>
+
+  <ng-template #cestaVazia>
+    <div class="empty-state">
+      
+      <i class="bi bi-basket-x empty-icon"></i>
+
+      <h3>Sua cesta está vazia</h3>
+
+      <button class="btn-destaque" (click)="goToVitrine()">
+        <i class="bi bi-shop"></i> Continuar comprando
+      </button>
+    </div>
+  </ng-template>
+
+</div>

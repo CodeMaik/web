@@ -1,0 +1,29 @@
+<section class="hero-banner"
+         style="background-image: url('https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=1600&q=80');">
+  <div class="hero-content">
+    <h1>Encontre o carro ideal</h1>
+    <p>Modelos exclusivos, ofertas especiais e condições imperdíveis.</p>
+
+    <button class="hero-btn" (click)="scroll()">Conheça mais</button>
+  </div>
+</section>
+
+
+
+<div id="vitrine" class="product-grid">
+  <div class="product-card" *ngFor="let produto of produtos">
+    <div class="card-image">
+      <img [src]="'/assets/' + produto.imagem"
+           alt="{{ produto.nome }}"
+           [routerLink]="['/detalhe', produto.codigo]"
+           style="cursor: pointer;"
+           title="Ver detalhes">
+    </div>
+
+    <div class="card-body">
+      <h3 class="product-name">{{ produto.nome }}</h3>
+      <p class="product-price">R$ {{ produto.valor | number: '1.2-2' }}</p>
+      <button class="btn-retro" (click)="adicionarNaCesta(produto)">Comprar</button>
+    </div>
+  </div>
+</div>

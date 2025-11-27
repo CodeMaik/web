@@ -1,0 +1,80 @@
+<div class="auth-wrapper">
+  <div class="contact-card">
+    
+    <div class="auth-header">
+      <h3>FALE CONOSCO</h3>
+    </div>
+
+    <div class="auth-body">
+      <p class="status-msg"><b>{{msg}}</b></p>
+
+      <div class="row duo">
+        <div>
+          <label>NOME</label>
+          <input type="text" [(ngModel)]="Nome" placeholder="Informe o seu nome">
+        </div>
+        <div>
+          <label>TELEFONE</label>
+          <input type="text" [(ngModel)]="telefone" placeholder="(99) 9999-9999">
+        </div>
+      </div>
+
+      <div class="row duo">
+        <div style="flex-grow: 2;"> <label>EMAIL</label>
+          <input type="email" [(ngModel)]="email">
+        </div>
+        <div>
+          <label>CÓDIGO DO PEDIDO</label>
+          <input type="number" [(ngModel)]="numeroPedido" min="1">
+        </div>
+      </div>
+
+      <div class="row duo">
+        <div>
+          <label>DATA DO PEDIDO</label>
+          <input type="date" [(ngModel)]="dataPedido">
+        </div>
+        <div>
+          <label>ASSUNTO</label>
+          <select [(ngModel)]="assunto">
+            <option>Pedido</option>
+            <option>Troca</option>
+            <option>Reclamação</option>
+            <option>Sugestão</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row">
+        <label>DESEJA RECEBER CÓPIA DESTE CHAMADO?</label>
+        <div class="radio-group">
+          <label class="radio-label">
+            <input type="radio" value="1" [(ngModel)]="recebeCopia" name="copia">
+            <span>Sim</span>
+          </label>
+          <label class="radio-label">
+            <input type="radio" value="0" [(ngModel)]="recebeCopia" name="copia">
+            <span>Não</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="row">
+        <label>MENSAGEM</label>
+        <textarea [(ngModel)]="mensagem" rows="5" placeholder="Digite sua mensagem aqui..."></textarea>
+      </div>
+
+      <div class="row checkbox-row">
+        <label class="check-label">
+          <input type="checkbox" [(ngModel)]="autoriza">
+          <span>Autorizo a utilização dos meus dados nesse chamado pela equipe interna.</span>
+        </label>
+      </div>
+
+      <div class="actions">
+        <button class="btn-retro" (click)="enviar()">ENVIAR MENSAGEM</button>
+      </div>
+
+    </div>
+  </div>
+</div>
